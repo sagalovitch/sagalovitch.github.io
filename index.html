@@ -1,20 +1,166 @@
----
-# Feel free to add content and custom Front Matter to this file.
-# To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacob Sagalovitch</title>
+<meta name="description" content="Home page of Jacob Sagalovitch, electrical engineer at AMD. Projects in Verilog, FPGAs and embedded systems.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-layout: wrapper
----
+<header>
+<!-- To add a photo: save it as assets/photo.jpg and uncomment the next line. -->
+<!-- <img class="photo" src="assets/photo.jpg" alt="Photo of Jacob Sagalovitch"> -->
 
-{% include hero.html%}
+<h1>Jacob Sagalovitch</h1>
 
+<p>
+Electrical Engineer<br>
+Advanced Micro Devices (AMD), Toronto, Canada<br>
+E-mail: <a href="mailto:jacobsagalovitch@gmail.com">jacobsagalovitch@gmail.com</a>
+</p>
 
+<nav aria-label="Main">
+<p>
+[ <a href="#projects">Projects</a>
+| <a href="#experience">Experience</a>
+| <a href="#education">Education</a>
+| <a href="#skills">Skills</a>
+| <a href="assets/Jacob_Sagalovitch_Resume.pdf">Resume (PDF)</a>
+| <a href="https://github.com/sagalovitch">GitHub</a>
+| <a href="https://www.linkedin.com/in/jacobsagalovitch/">LinkedIn</a> ]
+</p>
+</nav>
+</header>
 
-<div class="arrow"> 
-    <a href="#projects">
-        More About Me
-    <i class="fa-solid fa-angles-down"></i>
-    </a> 
-</div>
-{% include projects.html%}
-{% include skills.html%}
-{% include contact.html%}
+<hr>
+
+<main id="main">
+
+<h2 id="about">About me</h2>
+
+<p>
+I characterize high-speed analog IP at AMD: GDDR7 memory interfaces and PLLs
+running at up to 36&nbsp;Gb/s, across APU, CPU and GPU products. Before that
+I spent 16 months as a physical design intern, automating library generation
+and validation for TSMC's N3, N3P and N2 nodes.
+</p>
+
+<p>
+Outside of work I build digital hardware in Verilog and SystemVerilog. My
+interests are RTL design, FPGAs and digital signal processing.
+</p>
+
+<hr>
+
+<!-- ============================= PROJECTS ============================
+     To add a project: copy one <li> ... </li> block below and paste it
+     where it belongs (newest first). For a full write-up, copy
+     projects/_template.html to a new file and link the title to it.
+     ==================================================================== -->
+<h2 id="projects">Projects</h2>
+
+<ul>
+
+<li>
+<b><a href="projects/adaptive-noise-cancellation.html">Adaptive Noise Cancellation in SystemVerilog</a></b>
+(2026) <span class="wip">[in progress]</span><br>
+An LMS adaptive filter for noise cancellation, written in SystemVerilog and
+simulated at a 48&nbsp;kHz sample rate. FPGA build to follow.<br>
+<span class="small">Tools: SystemVerilog, Python</span>
+</li>
+
+<li>
+<b><a href="projects/risc-cpu.html">32-bit RISC Processor in Verilog</a></b>
+(Jan&nbsp;&ndash;&nbsp;May 2025)<br>
+A multi-cycle 32-bit CPU with a 28-instruction ISA, 16-register file, shared
+bus, 512-word memory and I/O ports. I designed the datapath and 80-state
+control unit, verified every instruction with 37 testbenches, and ran programs
+on a Cyclone&nbsp;V FPGA at 50&nbsp;MHz.<br>
+<span class="small">Tools: Verilog, Quartus, ModelSim.
+<a href="https://github.com/sagalovitch/CPU_Project">Source code</a></span>
+</li>
+
+<li>
+<b><a href="projects/autonomous-uav.html">Autonomous UAV in Restricted Environments</a></b>
+(Sep 2024&nbsp;&ndash;&nbsp;May 2025)<br>
+Capstone project. I led a multidisciplinary team building a quadcopter for
+simultaneous localization and mapping (SLAM), integrating a depth camera and
+2D LiDAR with ROS and Gazebo. <b>2nd place, ECE Capstone Competition.</b><br>
+<span class="small">Tools: ROS, Gazebo</span>
+</li>
+
+<li>
+<b><a href="projects/rocketry-avionics.html">Rocket Avionics, Queen's Rocket Engineering Team</a></b>
+(Sep 2022&nbsp;&ndash;&nbsp;May 2023)<br>
+As avionics team lead, I led 20+ students developing STM32-based flight
+computer PCBs for a rocket targeting 10,000&nbsp;ft, and represented the team
+at the Spaceport America Cup.<br>
+<span class="small">Tools: STM32, PCB design</span>
+</li>
+
+</ul>
+
+<hr>
+
+<h2 id="experience">Experience</h2>
+
+<h3>Advanced Micro Devices (AMD), Toronto</h3>
+<p><i>Analog Designer, IP Characterization</i> (June 2025&nbsp;&ndash;&nbsp;present)</p>
+<ul>
+<li>Characterize high-speed analog IP (GDDR7, PLLs) at data rates up to 36&nbsp;Gb/s across APU, CPU and GPU projects.</li>
+<li>Run transmitter and receiver tests covering jitter, eye diagrams, skew, spread-spectrum clocking, equalization, slew rate and jitter tolerance.</li>
+<li>Develop test plans, investigate issues with cross-functional teams, and write technical reports for internal and external stakeholders.</li>
+</ul>
+
+<p><i>Physical Design Engineer, Intern</i> (May 2023&nbsp;&ndash;&nbsp;Aug 2024)</p>
+<ul>
+<li>Automated physical design library generation and validation with Perl, Python and Bash/C-Shell on Linux, reaching 100% accuracy.</li>
+<li>Delivered libraries for TSMC N3, N3P and N2 with physical design, integration and synthesis teams; consulted AMD Fellows on technology adoption.</li>
+<li>Supported ASIC physical design across synthesis, place-and-route and full-chip timing.</li>
+</ul>
+
+<hr>
+
+<h2 id="education">Education</h2>
+
+<p>
+<b>B.A.Sc., Electrical Engineering</b>, Queen's University, Kingston (2020&nbsp;&ndash;&nbsp;2025)<br>
+GPA 3.9/4.3, Dean's List. Teaching Assistant for Signals and Systems.
+</p>
+
+<p>Selected courses:</p>
+<ul>
+<li><a href="https://smithengineering.queensu.ca/ece/undergraduate/courses/elec-374.html">ELEC 374: Digital Systems Engineering</a></li>
+<li><a href="https://smithengineering.queensu.ca/ece/undergraduate/courses/elec-421.html">ELEC 421: Digital Signal Processing</a></li>
+<li><a href="https://smithengineering.queensu.ca/ece/undergraduate/courses/elec-457.html">ELEC 457: Integrated Circuits and System Applications</a></li>
+<li><a href="https://smithengineering.queensu.ca/ece/undergraduate/courses/elec-425.html">ELEC 425: Machine Learning</a></li>
+</ul>
+
+<hr>
+
+<h2 id="skills">Skills</h2>
+
+<table class="grid">
+<tr><th scope="row">Hardware languages</th><td>Verilog, SystemVerilog</td></tr>
+<tr><th scope="row">Programming</th><td>Python, C, Perl, Bash/C-Shell, MATLAB, Assembly</td></tr>
+<tr><th scope="row">Tools</th><td>Quartus, ModelSim/Questa Sim, KiCad, Git, Linux</td></tr>
+<tr><th scope="row">Lab</th><td>High-speed I/O characterization: jitter, eye diagrams, SSC, equalization</td></tr>
+</table>
+
+</main>
+
+<hr>
+
+<footer>
+<address>
+Jacob Sagalovitch &lt;<a href="mailto:jacobsagalovitch@gmail.com">jacobsagalovitch@gmail.com</a>&gt;
+</address>
+<p class="small">Last modified: December 11, 2026</p>
+</footer>
+
+</body>
+</html>

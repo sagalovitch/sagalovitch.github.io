@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Noise Cancellation in SystemVerilog - Jacob Sagalovitch</title>
+<meta name="description" content="An LMS adaptive filter for noise cancellation, written in SystemVerilog and simulated at 48 kHz.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav aria-label="Breadcrumb">
+<p class="small"><a href="../">Jacob Sagalovitch</a> &gt; <a href="../#projects">Projects</a> &gt; Adaptive Noise Cancellation in SystemVerilog</p>
+</nav>
+
+<hr>
+
+<main id="main">
+
+<h1>Adaptive Noise Cancellation in SystemVerilog</h1>
+
+<p><span class="wip">[in progress]</span> <i>A personal project rebuilding a
+digital signal processing lab as synthesizable hardware. Started 2026.</i></p>
+
+<p>Tools: SystemVerilog, Python</p>
+
+<hr>
+
+<h2>Overview</h2>
+
+<p>
+Adaptive noise cancellation removes interference from a signal by learning a
+filter that predicts the noise from a reference input and subtracting it. This
+project implements the least-mean-squares (LMS) algorithm in hardware, based
+on a lab from my Digital Signal Processing course.
+</p>
+
+<h2>Plan</h2>
+
+<ul>
+<li>Model the filter in Python to produce reference outputs.</li>
+<li>Write the LMS filter in SystemVerilog and check it against the model in simulation at a 48&nbsp;kHz sample rate.</li>
+<li>Move the design onto an FPGA board.</li>
+</ul>
+
+<h2>Status</h2>
+
+<!-- Update this as the project moves along. -->
+<p>Currently in simulation. Results and source code will be posted here.</p>
+
+</main>
+
+<hr>
+
+<footer>
+<p><a href="../">Back to home page</a></p>
+<p class="small">Last modified: December 11, 2026</p>
+</footer>
+
+</body>
+</html>

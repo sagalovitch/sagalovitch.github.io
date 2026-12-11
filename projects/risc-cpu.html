@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32-bit RISC Processor in Verilog - Jacob Sagalovitch</title>
+<meta name="description" content="A multi-cycle 32-bit RISC CPU written in Verilog and run on a Cyclone V FPGA.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav aria-label="Breadcrumb">
+<p class="small"><a href="../">Jacob Sagalovitch</a> &gt; <a href="../#projects">Projects</a> &gt; 32-bit RISC Processor in Verilog</p>
+</nav>
+
+<hr>
+
+<main id="main">
+
+<h1>32-bit RISC Processor in Verilog</h1>
+
+<p><i>A multi-cycle CPU designed from the register level up, verified in
+simulation and run on an FPGA. ELEC 374 (Digital Systems Engineering),
+Queen's University, January&nbsp;&ndash;&nbsp;May 2025.</i></p>
+
+<p>
+Tools: Verilog, Quartus, ModelSim, Cyclone&nbsp;V FPGA<br>
+Source code: <a href="https://github.com/sagalovitch/CPU_Project">github.com/sagalovitch/CPU_Project</a>
+</p>
+
+<hr>
+
+<h2>Overview</h2>
+
+<p>
+The processor is a 32-bit load/store machine based on the Simple RISC
+Computer (SRC) architecture from Heuring's <i>Computer Systems Design and
+Architecture</i>. Every component sits on a single shared 32-bit bus, and a
+hardwired control unit sequences each instruction through fetch, decode and
+execute over several clock cycles.
+</p>
+
+<figure>
+<pre role="img" aria-label="Block diagram. A shared 32-bit bus connects the register file, HI and LO registers, and PC and IR on the left to the ALU, the 64-bit Z result register, the memory address and data registers, and the I/O ports on the right. The 512-word memory hangs off the memory registers, and the board's switches and seven-segment displays hang off the I/O ports. The control unit reads the opcode from the instruction register and drives control signals to every block.">
+                             32-bit
+                              bus
+  +----------------------+    ||    +----------------------+
+  | Register file        |<==>||<==>| Y -> ALU             |
+  | R0-R15, 32 bits each |    ||    | arith, logic, shifts |
+  +----------------------+    ||    +----------------------+
+  +----------------------+    ||    +----------------------+
+  | HI / LO              |<==>||<==>| Z (64-bit result)    |
+  +----------------------+    ||    +----------------------+
+  +----------------------+    ||    +----------------------+   +------------+
+  | PC / IR              |<==>||<==>| MAR / MDR            |<->| Memory     |
+  +----------------------+    ||    +----------------------+   | 512 x 32   |
+             |                ||                               +------------+
+             | opcode         ||    +----------------------+   +------------+
+             v                ||<==>| In / Out ports       |<->| Switches,  |
+  +----------------------+    ||    +----------------------+   | 7-segment  |
+  | Control unit         |    ||                               +------------+
+  | 80-state FSM         |---> control signals to every block
+  +----------------------+
+</pre>
+<figcaption><i>Figure 1. Block diagram of the datapath.</i></figcaption>
+</figure>
+
+<h2>Architecture</h2>
+
+<ul>
+<li><b>28-instruction ISA:</b> loads and stores, register and immediate arithmetic and logic, shifts and rotates, multiply and divide (results in HI/LO), conditional branches, jump and link, and port I/O.</li>
+<li><b>Datapath:</b> sixteen 32-bit general-purpose registers, a shared 32-bit bus, and a 512-word memory addressed through MAR and MDR.</li>
+<li><b>ALU:</b> a carry-lookahead adder, multiplier with a 64-bit product, divider, logic operations, and shift and rotate units.</li>
+<li><b>Control unit:</b> an 80-state hardwired finite-state machine that decodes each opcode and steps it through its fetch and execute cycles.</li>
+<li><b>Branch logic:</b> a condition flip-flop evaluates branch-if-zero, nonzero, positive and negative.</li>
+</ul>
+
+<h2>Verification and results</h2>
+
+<ul>
+<li>Verified every instruction in ModelSim with <b>37 testbenches</b> and hand-assembled hex programs loaded into memory.</li>
+<li>Synthesized with Quartus onto a <b>Cyclone&nbsp;V FPGA</b> running from the board's <b>50&nbsp;MHz</b> clock.</li>
+<li>Ran programs on the board, with input from the switches and output on the seven-segment displays.</li>
+</ul>
+
+</main>
+
+<hr>
+
+<footer>
+<p><a href="../">Back to home page</a></p>
+<p class="small">Last modified: December 11, 2026</p>
+</footer>
+
+</body>
+</html>

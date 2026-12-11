@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Jacob Sagalovitch — personal site, "Prof. Dr." style.
+   Deliberately close to how a 1990s browser draws plain HTML: Times, a white
+   page, blue underlined links that turn purple once visited, horizontal
+   rules. Almost everything else is left to the browser's defaults.
+   ========================================================================== */
+
+body {
+  margin: 1em 1.25em 2em;
+  max-width: 46em;          /* keeps lines readable; remove for the full-width 1995 look */
+  /* Tiled background image (assets/bg.jpg). The colour shows if the image
+     is missing; try #c0c0c0 for the classic grey page. Delete url(...) to
+     go back to a plain page. */
+  background: #ffffff url("bg.jpg") repeat;
+  color: #000000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+a:link    { color: #0000ee; }
+a:visited { color: #551a8b; }
+a:hover   { color: #ff0000; }
+a:active  { color: #ff0000; }
+
+:focus-visible {
+  outline: 2px dotted #000;
+  outline-offset: 2px;
+}
+
+h1 { font-size: 2em; margin: 0.4em 0 0.2em; }
+h2 { font-size: 1.5em; margin: 1em 0 0.4em; }
+h3 { font-size: 1.17em; margin: 1em 0 0.3em; }
+
+hr {
+  margin: 1.2em 0;
+  border: 0;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #dfdfdf;
+}
+
+ul { padding-left: 1.6em; }
+li { margin-bottom: 0.6em; }
+
+address { font-style: italic; }
+
+tt, code, pre, kbd { font-family: "Courier New", Courier, monospace; }
+
+pre {
+  font-size: 0.82rem;
+  line-height: 1.25;
+  overflow-x: auto;           /* wide diagrams scroll on phones */
+  padding: 0.5em 0;
+}
+
+img { max-width: 100%; height: auto; }
+
+.photo {
+  float: right;
+  width: 9em;
+  margin: 0 0 1em 1.5em;
+  border: 1px solid #000;
+}
+
+/* The skills table: an old-fashioned bordered table */
+table.grid {
+  border-collapse: collapse;
+  margin: 0.5em 0;
+}
+table.grid th,
+table.grid td {
+  border: 1px solid #808080;
+  padding: 0.3em 0.6em;
+  text-align: left;
+  vertical-align: top;
+}
+table.grid th { background: #e0e0e0; font-weight: bold; }
+
+.wip { color: #cc0000; font-weight: bold; }
+
+.small { font-size: 0.9em; }
+
+.skip-link {
+  position: absolute;
+  left: -999em;
+}
+.skip-link:focus {
+  left: 1em;
+  top: 0.5em;
+  background: #ffff99;
+  border: 1px solid #000;
+  padding: 0.2em 0.5em;
+}
+
+@media (max-width: 30em) {
+  .photo { float: none; display: block; margin: 0 0 1em; }
+}
