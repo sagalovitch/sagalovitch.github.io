@@ -7,11 +7,11 @@
 
 body {
   margin: 1em 1.25em 2em;
-  max-width: 46em;          /* keeps lines readable; remove for the full-width 1995 look */
+  /* max-width: 46em;          /* keeps lines readable; remove for the full-width 1995 look */
   /* Tiled background image (assets/bg.jpg). The colour shows if the image
      is missing; try #c0c0c0 for the classic grey page. Delete url(...) to
      go back to a plain page. */
-  background: #ffffff url("bg.jpg") repeat;
+  background: #ffffff /* url("bg.jpg") repeat; */
   color: #000000;
   font-family: "Times New Roman", Times, serif;
   font-size: 1.0625rem;
