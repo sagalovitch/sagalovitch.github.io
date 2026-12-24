@@ -13,8 +13,8 @@ body {
      go back to a plain page. */
   background: #ffffff /* url("bg.jpg") repeat; */
   color: #000000;
-  font-family: "Times New Roman", Times, serif;
-  font-size: 1.0625rem;
+  font-family: "IBM Plex Mono", Times, serif;
+  font-size: 0.9rem;
   line-height: 1.4;
 }
 
